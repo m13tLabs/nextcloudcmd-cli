@@ -1,4 +1,7 @@
 
+## [0.1.2](https://github.com/m13tLabs/nextcloudcmd-cli/compare/v0.1.1...v0.1.2) (2026-10-15)
+
+
 ## [0.1.1](https://github.com/m13tLabs/nextcloudcmd-cli/compare/...v0.1.1) (2026-09-26)
 
 ### Dependency Updates
