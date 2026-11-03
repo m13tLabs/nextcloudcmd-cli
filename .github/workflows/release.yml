@@ -19,6 +19,10 @@ on:
         type: boolean
         required: false
         default: true
+  schedule:
+    # Monthly patch release (1st of the month, 03:00 UTC) so the published
+    # image picks up base-image and dependency updates even without code changes.
+    - cron: '0 3 1 * *'
 
 jobs:
   release:
@@ -31,9 +35,10 @@ jobs:
     with:
       images: '["ghcr.io/m13tlabs/nextcloudcmd-cli","docker.io/m13t/nextcloudcmd-cli"]'
       client_id: ${{ vars.CI_CLIENT_ID }}
-      release_type: ${{ inputs.release_type }}
+      release_type: ${{ inputs.release_type || 'patch' }}
       custom_version: ${{ inputs.custom_version }}
       default_branch: ${{ github.ref_name }}
-      draft_release: ${{ inputs.draft_release }}
+      # Scheduled runs have no inputs: publish directly instead of leaving a draft.
+      draft_release: ${{ github.event_name != 'schedule' && inputs.draft_release }}
       dockerhub: true
     secrets: inherit
