@@ -1,4 +1,7 @@
 
+## [0.1.5](https://github.com/m13tLabs/nextcloudcmd-cli/compare/v0.1.4...v0.1.5) (2027-01-01)
+
+
 ## [0.1.4](https://github.com/m13tLabs/nextcloudcmd-cli/compare/v0.1.3...v0.1.4) (2026-12-01)
 
 
